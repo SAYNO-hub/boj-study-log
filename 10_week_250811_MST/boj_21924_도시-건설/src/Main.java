@@ -42,7 +42,7 @@ public class Main {
         int V = Integer.parseInt(st.nextToken());
         int E = Integer.parseInt(st.nextToken());
 
-        int[] parent = new int[V + 1];
+        parent = new int[V + 1];
         for (int i = 1; i <= V; i++)
             parent[i] = i;
 
