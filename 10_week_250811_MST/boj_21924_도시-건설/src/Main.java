@@ -18,20 +18,20 @@ public class Main {
         /* this.weight - o.weight 는 큰 값/작은 값에 따라 오버플로우 위험. Integer.compare 사용이 더 안전 */
     }
 
-    // Union-Find find
-    static int find(int[] parent, int x) {
-        return parent[x] == x ? x : (parent[x] = find(parent, parent[x]));
+    static int[] parent;
+
+    // Union-Find: find with path compression
+    static int find(int x) {
+        return parent[x] == x ? x : (parent[x] = find(parent[x]));
     }
 
-    // Union-Find union
-    static boolean union(int[] parent, int a, int b) {
-        int rootA = find(parent, a);
-        int rootB = find(parent, b);
-
-        // 이미 같은 집합 false 리턴 -> 사이클 방지
+    // Union-Find: union sets, return false if already connected
+    static boolean union(int a, int b) {
+        int rootA = find(a);
+        int rootB = find(b);
         if (rootA == rootB)
-            return false;
-        parent[rootB] = rootA; // 합치기
+            return false; // already connected
+        parent[rootB] = rootA; // merge sets
         return true;
     }
 
@@ -42,7 +42,6 @@ public class Main {
         int V = Integer.parseInt(st.nextToken());
         int E = Integer.parseInt(st.nextToken());
 
-        // parent 배열 초기화 : 각 정점이 자기 자신을 루트로 시작
         int[] parent = new int[V + 1];
         for (int i = 1; i <= V; i++)
             parent[i] = i;
@@ -58,19 +57,17 @@ public class Main {
             total += weight;
             edges.add(new Edge(from, to, weight));
         }
-
-        // 오름차순
         Collections.sort(edges);
 
         long mstWeight = 0;
         int edgesUsed = 0;
 
         for (Edge edge : edges) {
-            if (union(parent, edge.from, edge.to)) {
+            if (union(edge.from, edge.to)) {
                 mstWeight += edge.weight;
 
                 if (++edgesUsed == V - 1)
-                    break; // MST 완성 시 종료
+                    break; // MST complete
             }
         }
 
