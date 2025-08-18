@@ -13,7 +13,7 @@ public class Main {
 
         @Override
         public int compareTo(Edge o) {
-            return this.weight - o.weight; // 오름차순 정렬
+            return this.weight - o.weight; // 오름차순
         }
     }
 
@@ -24,9 +24,7 @@ public class Main {
     // Union-Find find
     // : x가 속한 집합의 root(대표)를 찾음
     static int find(int x) {
-        if (parent[x] != x)
-            parent[x] = find(parent[x]);
-        return parent[x];
+        return parent[x] == x ? x : (parent[x] = find(parent[x]));
     }
 
     // Union-Find union
@@ -35,8 +33,7 @@ public class Main {
         int rootB = find(b);
 
         // 이미 연결되어 있음(같은 집합) -> 사이클 방지
-        if (rootA == rootB)
-            return false;
+        if (rootA == rootB) return false;
         parent[rootB] = rootA; // 합치기
         return true;
     }
@@ -48,7 +45,8 @@ public class Main {
         int V = Integer.parseInt(st.nextToken()); // 정점 수
         int E = Integer.parseInt(st.nextToken()); // 간선 수
 
-        // parent 배열 초기화 -> 각 정점이 자기 자신을 루트로 시작
+        // parent 배열 초기화 -> 각 정점이 자기 자신을 루트로 시작 
+        // 0번은 사용 안 함 : V + 1 크기로 초기화
         parent = new int[V + 1];
         for (int i = 1; i <= V; i++)
             parent[i] = i;
@@ -73,10 +71,8 @@ public class Main {
             // 사이클이 없으면 (사이클 있으면 false 리턴)
             if (union(edge.from, edge.to)) { 
                 mstWeight += edge.weight;
-                count++;
                 // MST는 V-1 개의 간선만 필요
-                if (count == V - 1)
-                    break; // MST 완성 시 종료 
+                if (++count == V - 1) break; // MST 완성 시 종료 
             }
         }
 
