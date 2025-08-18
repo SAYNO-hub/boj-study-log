@@ -58,7 +58,7 @@ public class Main {
         Collections.sort(edges);
 
         // parent 배열 초기화 : 각 정점이 자기 자신을 루트로 시작
-        int[] parent = new int[N + 1];
+        parent = new int[N + 1];
         for (int i = 1; i <= N; i++)
             parent[i] = i;
 
