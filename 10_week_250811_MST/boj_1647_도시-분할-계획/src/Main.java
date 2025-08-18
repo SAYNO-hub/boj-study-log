@@ -13,7 +13,7 @@ public class Main {
 
         @Override
         public int compareTo(Edge o) {
-            return this.weight - o.weight; // 오름차순
+            return this.weight - o.weight; // 작을수록 앞 → 오름차순
         }
     }
 
@@ -29,7 +29,7 @@ public class Main {
         int rootA = find(a);
         int rootB = find(b);
 
-        // 이미 연결되어 있음(같은 집합) -> 사이클 방지
+        // 이미 같은 집합 false 리턴 -> 사이클 방지
         if (rootA == rootB)
             return false;
         parent[rootB] = rootA; // 합치기
@@ -43,7 +43,7 @@ public class Main {
         int V = Integer.parseInt(st.nextToken()); // 정점 수
         int E = Integer.parseInt(st.nextToken()); // 간선 수
 
-        // parent 배열 초기화 -> 각 정점이 자기 자신을 루트로 시작
+        // parent 배열 초기화 :ㅡ각 정점이 자기 자신을 루트로 시작
         parent = new int[V + 1];
         for (int i = 1; i <= V; i++)
             parent[i] = i;
@@ -58,25 +58,23 @@ public class Main {
             edges.add(new Edge(from, to, weight));
         }
 
-        // 간선 가중치 오름차순으로 정렬 -> 최소 구해야 하니까 가장 작은 간선부터 선택
+        // 오름차순 정렬
         Collections.sort(edges);
 
         int mstWeight = 0;
-        int maxEdgeWeight = 0;
-        int count = 0;
+        int maxIncludedEdge = 0;
+        int edgesUsed = 0;
 
         for (Edge edge : edges) {
-            // 사이클이 없으면 (사이클 있으면 false 리턴)
             if (union(edge.from, edge.to)) {
                 mstWeight += edge.weight;
-                maxEdgeWeight = Math.max(maxEdgeWeight, edge.weight);
+                maxIncludedEdge = Math.max(maxIncludedEdge, edge.weight);
 
-                // MST는 V-1 개의 간선만 필요
-                if (++count == V - 1)
+                if (++edgesUsed == V - 1)
                     break; // MST 완성 시 종료
             }
         }
 
-        System.out.println(mstWeight - maxEdgeWeight);
+        System.out.println(mstWeight - maxIncludedEdge);
     }
 }
