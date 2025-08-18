@@ -13,8 +13,9 @@ public class Main {
 
         @Override
         public int compareTo(Edge o) {
-            return this.weight - o.weight; // 작을수록 앞 → 오름차순
+            return Integer.compare(this.weight, o.weight);
         }
+        /* this.weight - o.weight 는 큰 값/작은 값에 따라 오버플로우 위험. Integer.compare 사용이 더 안전 */
     }
 
     // Union-Find find
@@ -36,13 +37,13 @@ public class Main {
 
     public static void main(String[] args) throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
-        String input;
 
-        while (!(input = br.readLine()).equals("0 0")) {
-            StringTokenizer st = new StringTokenizer(input);
-
-            int V = Integer.parseInt(st.nextToken()); // 정점 수
-            int E = Integer.parseInt(st.nextToken()); // 간선 수
+        while (true) {
+            StringTokenizer st = new StringTokenizer(br.readLine());
+            int V = Integer.parseInt(st.nextToken());
+            int E = Integer.parseInt(st.nextToken());
+            if (V == 0 && E == 0)
+                break;
 
             // parent 배열 초기화 : 각 정점이 자기 자신을 루트로 시작
             int[] parent = new int[V];
@@ -61,17 +62,17 @@ public class Main {
                 edges.add(new Edge(from, to, weight));
             }
 
-            // 오름차순 정렬
+            // 오름차순
             Collections.sort(edges);
 
             int mstWeight = 0;
-            int edgesUsed = 0;
+            int edgeCount = 0;
 
             for (Edge edge : edges) {
                 if (union(parent, edge.from, edge.to)) {
                     mstWeight += edge.weight;
 
-                    if (++edgesUsed == V - 1)
+                    if (++edgeCount == V - 1)
                         break; // MST 완성 시 종료
                 }
             }
