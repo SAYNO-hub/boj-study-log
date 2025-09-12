@@ -23,16 +23,17 @@ public class Main {
             }
         }
 
+        // 누적 합 배열 sum 계산
         for (int i = 1; i <= N; i++) {
             for (int j = 1; j <= M; j++) {
                 sum[i][j] = arr[i][j] + sum[i - 1][j] + sum[i][j - 1] - sum[i - 1][j - 1];
             }
         }
 
+        // 질의 처리
         int K = Integer.parseInt(br.readLine());
-
         StringBuilder sb = new StringBuilder();
-        for (int k = 0; k < K; k++) {
+        while (K-- > 0) {
             st = new StringTokenizer(br.readLine());
             int i = Integer.parseInt(st.nextToken());
             int j = Integer.parseInt(st.nextToken());
