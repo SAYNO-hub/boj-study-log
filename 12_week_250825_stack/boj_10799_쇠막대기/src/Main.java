@@ -5,29 +5,30 @@ import java.util.Deque;
 
 public class Main {
     public static void main(String[] args) throws Exception {
-
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         String line = br.readLine();
 
-        Deque<Character> stack = new ArrayDeque<>();
-        int count = 0;
+        System.out.println(countPieces(line));
+    }
 
-        for (int i = 0; i < line.length(); i++) {
-            char ch = line.charAt(i);
+    private static int countPieces(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        int pieces = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
 
             if (ch == '(') {
                 stack.push(ch);
             } else { // ch == ')'
                 stack.pop();
                 // 직전 문자가 '(' 이면 레이저
-                if (line.charAt(i - 1) == '(') {
-                    count += stack.size();  // 레이저 -> 스택 크기만큼 조각
-                } else {
-                    count += 1;             // 막대 끝 -> 조각 +1
-                }
+                // 레이저 -> 스택 크기만큼 조각
+                // 막대 끝 -> 조각 +1
+                pieces += (s.charAt(i - 1) == '(') ? stack.size() : 1;
+
             }
         }
-
-        System.out.println(count);
+        return pieces;
     }
 }
