@@ -11,9 +11,9 @@ public class Main {
 
         int N = Integer.parseInt(br.readLine());
         int[] A = new int[N];
-        int[] F = new int[1000001]; // 수의 등장 횟수
-        int[] result = new int[N];
-        Arrays.fill(result, -1); // 기본값 -1
+        int[] F = new int[1000001]; // 등장 횟수
+        int[] ngf = new int[N]; // Next Greater Frequency
+        Arrays.fill(ngf, -1); // 기본값 -1
 
         StringTokenizer st = new StringTokenizer(br.readLine());
         for (int i = 0; i < N; i++) {
@@ -21,25 +21,24 @@ public class Main {
             F[A[i]]++; // 등장 횟수 계산
         }
 
-        // 스택은 "아직 NGF를 못 찾은 후보들”을 저장하는 도구
+        // NGF 후보 인덱스 저장
         Stack<Integer> stack = new Stack<>();
         for (int i = 0; i < N; i++) {
             // 현재 수보다 등장 횟수가 적은 수는 스택에서 제거
             while (!stack.isEmpty() && F[A[stack.peek()]] < F[A[i]]) {
-                result[stack.pop()] = A[i];
+                ngf[stack.pop()] = A[i];
             }
             stack.push(i);
         }
 
         // 참고 : 스택에 남아 있는 인덱스들의 NGF는 -1
         // while (!stack.isEmpty()) {
-        //     result[stack.pop()] = -1;
+        // result[stack.pop()] = -1;
         // }
 
-        // 결과 출력
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < N; i++) {
-            sb.append(result[i]).append(" ");
+        for (int value : ngf) {
+            sb.append(value).append(" ");
         }
         System.out.println(sb.toString().trim());
     }
