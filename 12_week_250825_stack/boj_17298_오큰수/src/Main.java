@@ -12,8 +12,8 @@ public class Main {
 
         int N = Integer.parseInt(br.readLine());
         int[] arr = new int[N];
-        int[] answer = new int[N];
-        Arrays.fill(answer, -1); // 기본값 -1
+        int[] nextGreater = new int[N];
+        Arrays.fill(nextGreater, -1); // 기본값 -1
 
         StringTokenizer st = new StringTokenizer(br.readLine());
         for (int i = 0; i < N; i++) {
@@ -24,12 +24,14 @@ public class Main {
 
         for (int i = 0; i < N; i++) {
             while (!stack.isEmpty() && arr[stack.peek()] < arr[i]) {
-                answer[stack.pop()] = arr[i];
+                nextGreater[stack.pop()] = arr[i];
             }
             stack.push(i);
         }
 
-        for (int x : answer) sb.append(x).append(' ');
+        for (int value : nextGreater) {
+            sb.append(value).append(' ');
+        }
         System.out.println(sb.toString().trim());
     }
 }
