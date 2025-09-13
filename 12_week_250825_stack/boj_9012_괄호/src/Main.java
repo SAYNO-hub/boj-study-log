@@ -11,29 +11,23 @@ public class Main {
         int T = Integer.parseInt(br.readLine());
 
         while (T-- > 0) {
-            Deque<Character> stack = new ArrayDeque<>();
-            String S = br.readLine();
-            String result = "YES";
-
-            for (int i = 0; i < S.length(); i++) {
-                char ch = S.charAt(i);
-                if (ch == '(') {
-                    stack.push(ch);
-                } else if (ch == ')') {
-                    if (!stack.isEmpty())
-                        stack.pop();
-                    else {
-                        result = "NO";
-                        break;
-                    }
-                }
-            }
-
-            if (!stack.isEmpty())
-                result = "NO";
-            sb.append(result).append("\n");
+            String line = br.readLine();
+            sb.append(isValidParentheses(line) ? "YES" : "NO").append('\n');
         }
 
         System.out.println(sb.toString().trim());
+    }
+
+    private static boolean isValidParentheses(String s) {
+        Deque<Character> stack = new ArrayDeque<>();
+        for (char ch : s.toCharArray()) {
+            if (ch == '(') {
+                stack.push(ch);
+            } else { // ch == ')'
+                if (stack.isEmpty()) return false;
+                stack.pop();
+            }
+        }
+        return stack.isEmpty();
     }
 }
