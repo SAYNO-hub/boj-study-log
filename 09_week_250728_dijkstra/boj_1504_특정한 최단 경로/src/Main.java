@@ -48,7 +48,7 @@ public class Main {
         long route2 = calcRoute(1, v2, v1, n);
 
         long answer = Math.min(route1, route2);
-        System.out.println(answer >= INF ? -1 : answer);
+        System.out.println(answer >= INF ? -1 : answer); // ==?
     }
 
     /** 그래프 초기화 */
@@ -87,12 +87,15 @@ public class Main {
 
             for (Node next : graph[cur.vertex]) {
                 int newCost = dist[cur.vertex] + next.cost;
+
                 if (newCost < dist[next.vertex]) {
                     dist[next.vertex] = newCost;
                     pq.offer(new Node(next.vertex, newCost));
                 }
             }
         }
-        return dist[end];
+        return dist[end]; // 배열로 처리 > 계산하는 부분에서 index만 넣으면 됨
+        // 다익스트라 배열 2개 > 둘 중 최소값을 반영
+        // 아마 시간제한이 널널해서 통과 6번 다익스트라는 시간초과 가능
     }
 }

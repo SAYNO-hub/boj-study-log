@@ -52,9 +52,9 @@ public class Main {
 
         int maxTime = 0;
         for (int i = 1; i <= cityCount; i++) {
-            if (distancesFromParty[i] == INF || distancesToParty[i] == INF) {
-                continue;
-            }
+            // if (distancesFromParty[i] == INF || distancesToParty[i] == INF) {
+            //     continue;
+            // }
             maxTime = Math.max(maxTime, distancesFromParty[i] + distancesToParty[i]);
         }
         System.out.println(maxTime);

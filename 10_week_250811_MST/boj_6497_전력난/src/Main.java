@@ -66,13 +66,13 @@ public class Main {
             Collections.sort(edges);
 
             int mstWeight = 0;
-            int edgeCount = 0;
+            int edgeUsed = 0;
 
             for (Edge edge : edges) {
                 if (union(parent, edge.from, edge.to)) {
                     mstWeight += edge.weight;
 
-                    if (++edgeCount == V - 1)
+                    if (++edgeUsed == V - 1)
                         break; // MST 완성 시 종료
                 }
             }
