@@ -43,7 +43,10 @@ public class Main {
             // 1. 현재 칸 청소
             count += cleanCurrentCell(x, y);
 
+            // true → 이미 이동했으니 계속 진행
+            // false → 이동 못했으니 후진하거나 종료
             boolean moved = false;
+
             // 2. 왼쪽 방향 회전하며 4방향 확인
             for (int i = 0; i < 4; i++) {
                 d = (d + 3) % 4; // 왼쪽 회전
@@ -53,7 +56,7 @@ public class Main {
                 if (isInBounds(nx, ny) && room[nx][ny] == 0) {
                     x = nx;
                     y = ny;
-                    moved = true;
+                    moved = true; // 이동했음
                     break; // 한 칸 이동하면 다시 while 반복
                 }
             }
