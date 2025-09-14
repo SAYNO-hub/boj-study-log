@@ -41,13 +41,9 @@ public class Main {
 
         while (true) {
             // 1. 현재 칸 청소
-            if (room[x][y] == 0) {
-                room[x][y] = 2; // 청소 완료 표시
-                count++;
-            }
+            count += cleanCurrentCell(x, y);
 
             boolean moved = false;
-
             // 2. 왼쪽 방향 회전하며 4방향 확인
             for (int i = 0; i < 4; i++) {
                 d = (d + 3) % 4; // 왼쪽 회전
@@ -80,6 +76,15 @@ public class Main {
 
         return count;
     }
+
+    private static int cleanCurrentCell(int x, int y) {
+        if (room[x][y] == 0) {
+            room[x][y] = 2;
+            return 1;
+        }
+        return 0;
+    }
+
 
     private static boolean isInBounds(int x, int y) {
         return x >= 0 && x < N && y >= 0 && y < M;
