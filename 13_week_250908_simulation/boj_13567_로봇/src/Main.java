@@ -26,26 +26,33 @@ public class Main {
             int num = Integer.parseInt(st.nextToken());
 
             if (command.equals("MOVE")) {
-                x += dx[dir] * num;
-                y += dy[dir] * num;
-
-                // 중간 범위 체크
-                // MOVE 후 좌표가 범위를 벗어나면 즉시 -1 출력 후 프로그램 종료
-                // 범위 체크를 main 메소드 내에서 바로 처리하기 위해 return 사용
-                if (x < 0 || x > M || y < 0 || y > M) {
-                    System.out.println(-1);
-                    return; // 즉시 종료
-                }
-
-            } else { // command == "TURN"
-                if (num == 0) { // TURN 0
-                    dir = (dir + 1) % 4;
-                } else { // TURN 1
-                    dir = (dir + 3) % 4;
-                }
+                int[] result = move(x, y, dir, num, M);
+                if (result == null)
+                    return; // 범위 벗어나면 즉시 종료
+                x = result[0];
+                y = result[1];
+            } else { // TURN
+                dir = turn(dir, num);
             }
         }
 
-        System.out.println((0 <= x && x <= M && 0 <= y && y <= M) ? x + " " + y : -1);
+        System.out.println(x + " " + y);
+    }
+
+    // MOVE 명령 처리 및 범위 체크
+    private static int[] move(int x, int y, int dir, int num, int M) {
+        x += dx[dir] * num;
+        y += dy[dir] * num;
+
+        if (x < 0 || x > M || y < 0 || y > M) {
+            System.out.println(-1);
+            return null; // 범위 벗어나면 null 반환
+        }
+        return new int[] { x, y };
+    }
+
+    // TURN 명령 처리
+    private static int turn(int dir, int num) {
+        return (num == 0) ? (dir + 1) % 4 : (dir + 3) % 4;
     }
 }
