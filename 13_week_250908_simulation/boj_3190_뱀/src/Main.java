@@ -26,8 +26,8 @@ public class Main {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringTokenizer st;
 
-        int N = Integer.parseInt(br.readLine());
-        int K = Integer.parseInt(br.readLine());
+        int N = Integer.parseInt(br.readLine()); // 보드 사이즈
+        int K = Integer.parseInt(br.readLine()); // 사과 개수
 
         int[][] board = new int[N + 1][N+ 1];
         for (int i = 1; i <= K; i++) {
@@ -40,17 +40,23 @@ public class Main {
 
         // 방향 전환 명령 관리 : 시간, 방향
         Queue<Turn> turns = new LinkedList<>();
-        int L = Integer.parseInt(br.readLine());
+        int L = Integer.parseInt(br.readLine()); // 뱀 방향 변환 횟수
         for (int i = 0; i < L; i++) {
             st = new StringTokenizer(br.readLine());
-            int X = Integer.parseInt(st.nextToken());
-            char C = st.nextToken().charAt(0); // 한 글자만
+            int X = Integer.parseInt(st.nextToken()); // 시간
+            char C = st.nextToken().charAt(0); // 방향, 한 글자만 저장
             
             turns.add(new Turn(X, C));
         }
 
+        int elapsedTime = simulateGame(board, N, turns);
+        System.out.println(elapsedTime);
+    }
+
+    private static int simulateGame(int[][] board, int boardSize, Queue<Turn> turns) {
+        
         // 뱀 몸 관리 : 머리, 꼬리
-        Deque<int[]> snake = new ArrayDeque<>(); 
+        Deque<int[]> snake = new ArrayDeque<>();
         snake.add(new int[]{1, 1});
         board[1][1] = 2; // 뱀 몸 표시
 
@@ -64,9 +70,7 @@ public class Main {
             int ny = head[1] + dy[dir];
 
             // 벽 또는 자기 몸 충돌
-            if (nx < 1 || nx > N || ny < 1 || ny > N || board[nx][ny] == 2) {
-                break;
-            }
+            if (isCollision(nx, ny, boardSize, board)) break;
 
             // 이동
             if (board[nx][ny] == 1) { // 사과
@@ -81,15 +85,18 @@ public class Main {
 
             // 방향 전환
             if (!turns.isEmpty() && turns.peek().time == time) {
-                Turn t = turns.poll();
-                if (t.dir == 'L') {
-                    dir = (dir + 3) % 4; // 왼쪽 회전
-                } else { // 'D' = 오른쪽 회전
-                    dir = (dir + 1) % 4;
-                }
+                dir = turnDirection(dir, turns.poll().dir);
             }
         }
 
-        System.out.println(time);
+        return time;
+    }
+
+    private static boolean isCollision(int x, int y, int size, int[][] board) {
+        return x < 1 || x > size || y < 1 || y > size || board[x][y] == 2;
+    }
+
+    private static int turnDirection(int currentDirection, char turn) {
+        return (turn == 'L') ? (currentDirection + 3) % 4 : (currentDirection + 1) % 4;
     }
 }
